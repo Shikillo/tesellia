@@ -1,0 +1,150 @@
+{
+  "name": "tesellia",
+  "productName": "Tesellia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fully local, vault-based visual note-taking app",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "build:core": "node scripts/build-core.mjs",
+    "build:ui": "vite build && vite build --config vite.programs.config.ts",
+    "build": "npm run build:core && npm run build:ui && npm run build:cli",
+    "dev": "node scripts/dev.mjs",
+    "start": "npm run build && electron .",
+    "test:core": "node --test scripts/core.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "npm run build:ui && npm run build:cli && node scripts/e2e.mjs && node scripts/e2e-windows.mjs",
+    "test": "npm run test:core && npm run test:cli && npm run test:e2e",
+    "build:cli": "vite build --config vite.cli.config.ts && vite build --config vite.mdkit.config.ts",
+    "test:cli": "npm run build:cli && node --test scripts/cli.test.mjs",
+    "icons": "electron scripts/make-icon.cjs build",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@tiptap/extension-code-block-lowlight": "^3.35.3",
+    "@tiptap/extension-details": "^3.35.3",
+    "@tiptap/extension-drag-handle": "^3.35.3",
+    "@tiptap/extension-drag-handle-react": "^3.35.3",
+    "@tiptap/extension-highlight": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-list": "^3.35.3",
+    "@tiptap/extension-mathematics": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/extensions": "^3.35.3",
+    "@tiptap/html": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@tiptap/suggestion": "^3.35.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "chart.js": "^4.6.4",
+    "d3": "^7.9.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "gsap": "^3.15.1",
+    "halfmoon": "^2.0.2",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.18.10",
+    "lowlight": "^3.3.0",
+    "marked": "^18.4.4",
+    "mathjs": "^15.3.0",
+    "matter-js": "^0.20.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sucrase": "^3.35.1",
+    "terminal.css": "^0.7.5",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "bin": {
+    "tesellia": "bin/tesellia"
+  },
+  "build": {
+    "appId": "app.tesellia",
+    "productName": "Tesellia",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "dist/**",
+      "core/tesellia_core.node",
+      "cli/dist/**",
+      "bin/**",
+      "build/icon.png",
+      "build/icons/**",
+      "package.json",
+      "!node_modules/pdfjs-dist/{build,web,image_decoders,types}/**",
+      "!node_modules/pdfjs-dist/legacy/{web,image_decoders}/**",
+      "!**/*.map"
+    ],
+    "asarUnpack": [
+      "core/tesellia_core.node",
+      "cli/dist/**",
+      "bin/**",
+      "node_modules/pdfjs-dist/**"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "icon": "build/icons",
+      "maintainer": "Zero Systems",
+      "synopsis": "Local, visual note-taking"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Tesellia-windows-x64-setup.exe"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "artifactName": "Tesellia-macos-${arch}.${ext}"
+    },
+    "publish": null,
+    "deb": {
+      "packageName": "tesellia",
+      "artifactName": "Tesellia-linux-x64.deb"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "appImage": {
+      "artifactName": "Tesellia-linux-x64.AppImage"
+    }
+  },
+  "author": {
+    "name": "Zero Systems"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "homepage": "https://github.com/Shikillo/tesellia"
+}

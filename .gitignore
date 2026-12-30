@@ -1,0 +1,16 @@
+# dependencies and build output
+node_modules/
+app/dist/
+app/release/
+app/core/target/
+app/core/*.node
+app/cli/dist/
+app/electron/gen/
+app/e2e-out/
+upload/
+
+# local notes and leftovers
+CHANGES.md
+app/design/
+*.log
+.DS_Store

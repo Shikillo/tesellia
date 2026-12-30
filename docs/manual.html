@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Tesellia — Manual de usuario</title>
+<style>
+  @font-face { font-family: 'scientifica'; src: url('../app/src/fonts/scientifica.ttf'); }
+  @font-face { font-family: 'scientifica'; src: url('../app/src/fonts/scientificaItalic.ttf'); font-style: italic; }
+  @font-face { font-family: 'scientifica'; src: url('../app/src/fonts/scientificaBold.ttf'); font-weight: bold; }
+  @page { size: A4; margin: 18mm 17mm 20mm; }
+  :root { --line: #111; --muted: #5b5f66; --soft: #e4e4e7; --mono: 'DejaVu Sans Mono', 'Liberation Mono', monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; font-size: 10.5pt; line-height: 1.55; color: #16181c; }
+  h1, h2, h3, .cap { font-family: var(--mono); font-weight: 400; text-transform: uppercase; letter-spacing: 0.2em; }
+  h1 { font-size: 15pt; margin: 0 0 6mm; padding-bottom: 3mm; border-bottom: 1px solid var(--line); page-break-before: always; }
+  h1 .num { color: var(--muted); margin-right: 0.6em; }
+  h2 { font-size: 9.5pt; margin: 7mm 0 2.5mm; color: var(--muted); }
+  h3 { font-size: 8.5pt; margin: 5mm 0 2mm; color: var(--muted); }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin: 0.8mm 0; }
+  kbd { font-family: 'scientifica', var(--mono); font-size: 11px; background: #e6e7ea; border: 1px solid #c9cbd0; padding: 0 4px; white-space: nowrap; }
+  code { font-family: var(--mono); font-size: 8.8pt; background: #f1f2f4; padding: 0 3px; }
+  pre { font-family: var(--mono); font-size: 8.4pt; background: #f4f5f7; border-left: 2px solid var(--line); padding: 3mm 4mm; white-space: pre-wrap; margin: 0 0 3mm; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 9.5pt; }
+  th { font-family: var(--mono); font-weight: 400; font-size: 7.8pt; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); text-align: left; border-bottom: 1px solid var(--line); padding: 1.5mm 2mm; }
+  td { border-bottom: 1px solid var(--soft); padding: 1.5mm 2mm; vertical-align: top; }
+  figure { margin: 3mm 0 5mm; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 82mm; border: 1px solid var(--line); display: block; margin: 0 auto; }
+  figcaption { text-align: center; }
+  figcaption { font-family: var(--mono); font-size: 7.8pt; color: var(--muted); margin-top: 1.5mm; letter-spacing: 0.04em; }
+  .note { border: 1px solid var(--line); padding: 3mm 4mm; margin: 0 0 4mm; font-size: 9.5pt; page-break-inside: avoid; }
+  .note .cap { font-size: 7.5pt; color: var(--muted); display: block; margin-bottom: 1mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  /* cover */
+  .cover { height: 255mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; }
+  .cover .box { position: relative; width: 110mm; height: 36mm; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); margin: 10mm 0 8mm; }
+  .cover .word { font-family: 'scientifica'; font-style: italic; font-size: 66px; line-height: 1; }
+  .cover .sub { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.3em; font-size: 9pt; color: var(--muted); }
+  .cover .sig { position: absolute; bottom: 0; right: 0; font-family: 'scientifica'; font-style: italic; font-size: 22px; color: var(--muted); }
+  .cover img { width: 34mm; }
+  .toc { columns: 2; column-gap: 10mm; font-size: 9.5pt; }
+  .toc div { break-inside: avoid; padding: 0.6mm 0; border-bottom: 1px dotted #c9cbd0; }
+  .toc span { font-family: var(--mono); color: var(--muted); margin-right: 2mm; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <img src="img/icon.png" alt="" />
+  <div class="box"><span class="word">Tesellia</span></div>
+  <div class="sub">Manual de usuario</div>
+  <p style="margin-top: 6mm; color: var(--muted)">Versión 0.1.0 · alpha · diciembre de 2026</p>
+  <div class="sig">By Zero Systems</div>
+</section>
+
+<h1 style="page-break-before: always">Contenido</h1>
+<div class="toc">
+  <div><span>01</span>Qué es Tesellia</div>
+  <div><span>02</span>Instalación</div>
+  <div><span>03</span>Primer arranque y bóvedas</div>
+  <div><span>04</span>El menú del sistema</div>
+  <div><span>05</span>Notas</div>
+  <div><span>06</span>El editor</div>
+  <div><span>07</span>Diario y tareas</div>
+  <div><span>08</span>Pizarras</div>
+  <div><span>09</span>Documentos: PDF, audio y vídeo</div>
+  <div><span>10</span>Etiquetas y propiedades</div>
+  <div><span>11</span>Web</div>
+  <div><span>12</span>Programas</div>
+  <div><span>13</span>Papelera</div>
+  <div><span>14</span>Sistema: preferencias y bóveda</div>
+  <div><span>15</span>Atajos de teclado</div>
+  <div><span>16</span>Línea de comandos, API local y asistentes</div>
+  <div><span>17</span>Tus datos y copias de seguridad</div>
+  <div><span>18</span>Créditos y licencias</div>
+</div>
+
+<h1><span class="num">01</span>Qué es Tesellia</h1>
+<p>Tesellia es una aplicación para pensar con notas: escribes tarjetas, las enlazas entre sí, las colocas en pizarras para verlas en el espacio, llevas un diario con tareas y guardas documentos, audios, vídeos y páginas web junto a tus notas.</p>
+<p>Funciona <b>entera en tu ordenador</b>. No hay cuentas, ni nube, ni sincronización: todo vive en una <b>bóveda</b>, una carpeta normal de tu disco. Nada sale de ella salvo que tú lo exportes.</p>
+<div class="note"><span class="cap">Cómo se maneja</span>Casi todo se hace desde un único <b>menú del sistema</b> que aparece con <kbd>Esc</kbd>. Eliges una sección con su número, abres lo que necesitas y el menú se retira para dejarte trabajar a pantalla completa.</div>
+
+<h1><span class="num">02</span>Instalación</h1>
+<h2>Linux</h2>
+<p>Tesellia se distribuye como un paquete <code>tesellia-0.1.0-linux-x64.tar.gz</code>. No incluye Electron (el motor que la hace funcionar): usa el que tenga tu sistema.</p>
+<pre>tar xzf tesellia-0.1.0-linux-x64.tar.gz
+cd tesellia-0.1.0-linux-x64
+./install.sh</pre>
+<p>Se instala para tu usuario en <code>~/.local/share/tesellia</code>, aparece como <b>Tesellia</b> en el menú de aplicaciones y añade dos comandos: <code>tesellia-app</code> (abre la aplicación) y <code>tesellia</code> (la herramienta de línea de comandos). También puedes probarla sin instalar con <code>./tesellia</code> dentro de la carpeta.</p>
+<h2>NixOS</h2>
+<p>Añade Electron a tu sistema y <code>~/.local/bin</code> al PATH en <code>/etc/nixos/configuration.nix</code>, aplica los cambios y después instala:</p>
+<pre>environment.systemPackages = with pkgs; [ electron ];
+environment.localBinInPath = true;
+
+sudo nixos-rebuild switch</pre>
+<p>Si Electron cambia de versión o se borra con <code>nix-collect-garbage</code>, vuelve a ejecutar <code>./install.sh</code>.</p>
+<h2>Desinstalar</h2>
+<p><code>./uninstall.sh</code> desde la carpeta del paquete. Tus bóvedas y tus ajustes no se tocan.</p>
+
+<h1><span class="num">03</span>Primer arranque y bóvedas</h1>
+<p>Al abrirse, Tesellia muestra su presentación: un recuadro que se dibuja desde las esquinas mientras se escribe su nombre. Cualquier tecla o clic la acelera.</p>
+<p>Si no hay ninguna bóveda abierta aparece la pantalla de bóvedas:</p>
+<ul>
+  <li><kbd>1</kbd> <b>Create new vault</b>: escribe un nombre, elige la carpeta donde crearla y pulsa <i>Create vault</i>.</li>
+  <li><kbd>2</kbd> <b>Open existing vault…</b>: elige la carpeta de una bóveda que ya tengas.</li>
+  <li><b>Recent vaults</b>: muévete con <kbd>↑</kbd> <kbd>↓</kbd> y ábrela con <kbd>Enter</kbd>; la <b>×</b> la quita de la lista (no la borra).</li>
+</ul>
+<figure><img src="img/vaults.png" /><figcaption>Pantalla de bóvedas.</figcaption></figure>
+<p>La próxima vez Tesellia abrirá directamente tu última bóveda. Para cambiar: menú → <b>8 System</b> → <i>Switch vault</i>.</p>
+
+<h1><span class="num">04</span>El menú del sistema</h1>
+<p>Pulsa <kbd>Esc</kbd> (o <kbd>Ctrl</kbd>+<kbd>P</kbd>) en cualquier momento. El marco se dibuja desde las esquinas y aparecen las secciones numeradas:</p>
+<table>
+  <tr><th>Tecla</th><th>Sección</th><th>Qué contiene</th></tr>
+  <tr><td><kbd>1</kbd></td><td>Card Library</td><td>Tus notas: buscar, crear (+ New card, + New program…), abrir, borrar</td></tr>
+  <tr><td><kbd>2</kbd></td><td>Journal</td><td>Calendario del diario y tareas pendientes o hechas</td></tr>
+  <tr><td><kbd>3</kbd></td><td>Whiteboards</td><td>Tus pizarras y la lista completa</td></tr>
+  <tr><td><kbd>4</kbd></td><td>Documents</td><td>Importar archivos; tus PDF, audios y vídeos</td></tr>
+  <tr><td><kbd>5</kbd></td><td>Tags</td><td>Etiquetas: crear, abrir su tabla</td></tr>
+  <tr><td><kbd>6</kbd></td><td>Web</td><td>Navegador, guardar páginas, páginas guardadas</td></tr>
+  <tr><td><kbd>7</kbd></td><td>Trash</td><td>La papelera</td></tr>
+  <tr><td><kbd>8</kbd></td><td>System</td><td>Preferencias, ajustes de la bóveda, carpeta, cambiar de bóveda</td></tr>
+</table>
+<figure><img src="img/menu.png" /><figcaption>El menú con la sección 4 abierta.</figcaption></figure>
+<h2>Cómo se usa</h2>
+<ul>
+  <li>Un número o <kbd>↑</kbd> <kbd>↓</kbd> <b>señala</b> una sección; <kbd>Enter</kbd> (o un clic) la <b>abre</b> y su lista sale desde detrás de la columna izquierda.</li>
+  <li>En la lista: escribe para buscar, <kbd>↑</kbd> <kbd>↓</kbd> para moverte, <kbd>Enter</kbd> para abrir. <kbd>Supr</kbd> o la <b>×</b> borran el elemento señalado (las notas y pizarras van a la papelera).</li>
+  <li><kbd>Esc</kbd> vuelve a las secciones; otro <kbd>Esc</kbd> cierra el menú y te devuelve donde estabas.</li>
+  <li><kbd>Ctrl</kbd>+<kbd>K</kbd> abre el menú directamente en la búsqueda de notas.</li>
+  <li><kbd>Esc</kbd> primero cierra lo que tengas abierto encima (un menú del editor, un diálogo, una selección en la pizarra); solo después abre el menú.</li>
+</ul>
+<h2>Paleta de comandos</h2>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> abre la paleta: escribe para encontrar cualquier acción, nota, pizarra o etiqueta.</p>
+
+<h1><span class="num">05</span>Notas</h1>
+<p>Las notas (tarjetas) son la pieza básica. En <b>1 Card Library</b>:</p>
+<ul>
+  <li><b>+ New card</b> (o <kbd>Ctrl</kbd>+<kbd>N</kbd> en cualquier momento) crea una nota con el título listo para escribir.</li>
+  <li>El buscador encuentra por título y por contenido, también dentro del texto de los PDF.</li>
+  <li><kbd>Enter</kbd> abre la nota a pantalla completa; <b>×</b> o <kbd>Supr</kbd> la mandan a la papelera. Dentro de la nota, <i>Move to trash</i> hace lo mismo.</li>
+</ul>
+<figure><img src="img/note.png" /><figcaption>Una nota abierta, con las pestañas de formato arriba.</figcaption></figure>
+<h2>Etiquetas y enlaces de una nota</h2>
+<ul>
+  <li><b>+ add tag</b> bajo el título añade etiquetas (se crean si no existen).</li>
+  <li>Al final de la nota aparecen las pizarras donde está (<i>on …</i>) y las notas y días que enlazan a ella.</li>
+  <li><b>Text / Mind map</b>: muestra la primera lista de la nota como un mapa mental editable (<kbd>Enter</kbd> hermano, <kbd>Tab</kbd> hijo, <kbd>F2</kbd> editar).</li>
+</ul>
+
+<h1><span class="num">06</span>El editor</h1>
+<h2>Formato</h2>
+<ul>
+  <li><b>Pestañas de formato</b> colgadas arriba (B, I, U, S, <code>`</code> código, H resaltado): actívalas antes de escribir y lo siguiente sale con ese formato; con texto seleccionado lo aplican a la selección.</li>
+  <li>Al <b>seleccionar texto</b> aparece una barra con más opciones: color, enlace y <i>→ Card</i> (convierte la selección en una nota nueva enlazada).</li>
+  <li>Atajos: <kbd>Ctrl</kbd>+<kbd>B</kbd> negrita, <kbd>Ctrl</kbd>+<kbd>I</kbd> cursiva, <kbd>Ctrl</kbd>+<kbd>U</kbd> subrayado, <kbd>Ctrl</kbd>+<kbd>E</kbd> código.</li>
+</ul>
+<h2>El menú «/»</h2>
+<p>Escribe <kbd>/</kbd> al principio de una línea para insertar bloques: títulos, listas, lista de tareas, cita, aviso (<i>callout</i>), código con resaltado, tabla, fórmula matemática, desplegable, imagen, nota o pizarra incrustada y plantillas.</p>
+<h2>Enlazar</h2>
+<ul>
+  <li><kbd>@</kbd> o <code>[[</code> busca una nota para enlazarla; el enlace se actualiza si la nota cambia de título.</li>
+  <li>Arrastra un bloque con su asa (a la izquierda al pasar el ratón) para moverlo.</li>
+</ul>
+<div class="note"><span class="cap">Botón central del ratón</span>El clic central no pega nunca el portapapeles (en Linux lo haría por defecto). En las pizarras sirve para desplazarte.</div>
+
+<h1><span class="num">07</span>Diario y tareas</h1>
+<p>En <b>2 Journal</b> el submenú muestra el calendario del mes y las tareas:</p>
+<ul>
+  <li>Hoy va recuadrado; los días con entrada llevan un punto. <kbd>←</kbd> <kbd>→</kbd> cambian de día, <kbd>↑</kbd> <kbd>↓</kbd> de semana, <kbd>RePág</kbd>/<kbd>AvPág</kbd> de mes, y <kbd>Enter</kbd> o un clic abren el día para escribir.</li>
+  <li><b>Pending / Done</b> alterna entre tareas pendientes y hechas. La casilla las marca o desmarca; el texto abre el día o la nota donde están.</li>
+  <li><b>Move N overdue to today</b> copia las tareas atrasadas al día de hoy y las marca como hechas donde estaban.</li>
+</ul>
+<figure><img src="img/journal.png" /><figcaption>Calendario y tareas en el menú.</figcaption></figure>
+<p>Cualquier <code>- [ ]</code> que escribas en un día o en una nota es una tarea. En la página de un día, <i>Template…</i> fija una plantilla diaria y <i>→ Board</i> lo coloca en una pizarra.</p>
+
+<h1><span class="num">08</span>Pizarras</h1>
+<p>Una pizarra es un lienzo infinito donde colocas notas, conexiones, secciones, textos, imágenes y dibujos.</p>
+<figure><img src="img/board.png" /><figcaption>Una pizarra con su barra de herramientas colgada arriba.</figcaption></figure>
+<table>
+  <tr><th>Acción</th><th>Cómo</th></tr>
+  <tr><td>Nueva nota en la pizarra</td><td>Doble clic en un hueco, o <i>+ Card</i></td></tr>
+  <tr><td>Añadir notas existentes</td><td><i>Add card…</i> o <i>Cards</i> (cajón lateral para arrastrar)</td></tr>
+  <tr><td>Conectar</td><td>Arrastra desde cualquiera de los cuatro puntos del borde de una tarjeta hasta otra</td></tr>
+  <tr><td>Agrupar</td><td><i>+ Section</i>: al mover la sección se mueve lo que contiene</td></tr>
+  <tr><td>Dibujar a mano</td><td><i>Draw</i></td></tr>
+  <tr><td>Abrir una nota al lado</td><td>Doble clic en ella; ⤢ la amplía a toda la pizarra</td></tr>
+  <tr><td>Desplazarse y acercar</td><td>Arrastrar con el botón central o con <kbd>Espacio</kbd>; <kbd>Ctrl</kbd>+rueda acerca</td></tr>
+  <tr><td>Encuadrar</td><td><i>Fit</i> todo; <kbd>F</kbd> o <i>⤢ Zoom</i> la selección; <i>Map</i> minimapa</td></tr>
+  <tr><td>Deshacer / rehacer</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr>
+  <tr><td>Presentar</td><td><i>▶ Present</i> recorre las secciones</td></tr>
+  <tr><td>Exportar imagen</td><td><i>PNG</i></td></tr>
+</table>
+<p>Arrastra archivos (PDF, imágenes, audio, vídeo) directamente a la pizarra para importarlos ahí.</p>
+
+<h1><span class="num">09</span>Documentos: PDF, audio y vídeo</h1>
+<p>En <b>4 Documents</b>, <b>+ Import files…</b> importa PDF, imágenes, audio, vídeo y Markdown (cada archivo se convierte en una tarjeta). Debajo aparecen tus PDF, audios y vídeos.</p>
+<h2>Lector de PDF</h2>
+<ul>
+  <li>Herramientas: <b>T</b> texto, <b>▭</b> área (recorta una zona), <b>✎</b> dibujo; <i>Find</i> (<kbd>Ctrl</kbd>+<kbd>F</kbd>), <i>Contents</i> (índice) y <i>Highlights</i> (lista de subrayados).</li>
+  <li><b>Rotulador</b>: con la herramienta T, pulsa uno de los colores de la barra; desde entonces cada texto que selecciones se subraya al instante. Pulsa el mismo color para desactivarlo.</li>
+  <li>Haz clic en un subrayado para cambiar su color, añadir una nota, crear una tarjeta con él o borrarlo.</li>
+  <li>A la derecha están las notas del documento.</li>
+</ul>
+<figure><img src="img/pdf.png" /><figcaption>Rotulador activo y opciones de un subrayado.</figcaption></figure>
+<div class="two">
+  <figure><img src="img/audio.png" /><figcaption>Audio: visualizador de barras y controles.</figcaption></figure>
+  <figure><img src="img/video.png" /><figcaption>Vídeo: mitad vídeo, mitad notas.</figcaption></figure>
+</div>
+<h2>Audio y vídeo</h2>
+<ul>
+  <li>Controles en una línea: ▶/❚❚, « 10s, 10s », velocidad y <b>+ Timestamp</b>, que inserta en tus notas un enlace al momento actual (clic en él para volver a ese punto).</li>
+  <li>El audio se muestra como un espectro de barras; haz clic en él para saltar a ese punto.</li>
+  <li><i>Add transcript…</i> carga subtítulos (<code>.srt</code> o <code>.vtt</code>) para seguir, buscar y citar la grabación.</li>
+  <li>La posición se recuerda al volver a abrir el archivo.</li>
+</ul>
+
+<h1><span class="num">10</span>Etiquetas y propiedades</h1>
+<p>En <b>5 Tags</b>: escribe un nombre en el buscador y elige <b>+ Create #nombre</b> para crear una etiqueta. <i>All tags</i> lista todas con su color, número de tarjetas, renombrar y borrar.</p>
+<p>Al abrir una etiqueta ves sus tarjetas como <b>Table</b>, <b>Board</b> (columnas por una propiedad de selección) o <b>Calendar</b> (por una propiedad de fecha). <i>+ Property</i> añade campos: texto, número, selección, selección múltiple, fecha, casilla, URL o relación con otras tarjetas.</p>
+<figure><img src="img/tag-table.png" /><figcaption>Una etiqueta como tabla.</figcaption></figure>
+
+<h1><span class="num">11</span>Web</h1>
+<ul>
+  <li><b>Open the browser</b>: un navegador con pestañas, aislado de tu bóveda.</li>
+  <li><b>+ Save a web page as a card…</b> guarda una página (título, imagen y copia archivada) como tarjeta.</li>
+  <li>En una página guardada: modo <i>Reader</i> (solo el artículo), subrayados con rotulador (igual que en PDF) y, en vídeos de YouTube, marcas de tiempo.</li>
+  <li>Las páginas guardadas aparecen en la lista de la sección 6.</li>
+</ul>
+
+<h1><span class="num">12</span>Programas</h1>
+<p>Un programa es una tarjeta que ejecuta código. Desde <b>1 Card Library → + New program…</b> eliges una plantilla:</p>
+<ul>
+  <li><b>Blank (React)</b> o <b>Blank (HTML)</b> para escribir el tuyo desde cero.</li>
+  <li>Ejemplos: contador, gráfica, escena 3D, física, calculadora, gráfica d3, fórmula, página HTML.</li>
+</ul>
+<p>Se ejecutan aislados (sin internet ni acceso a tu bóveda) y pueden guardar sus propios datos. Librerías disponibles: React, chart.js, d3, three, matter-js, mathjs y KaTeX.</p>
+
+<h1><span class="num">13</span>Papelera</h1>
+<p>Lo que borras (notas, pizarras, documentos) va a <b>7 Trash</b>, donde puedes restaurarlo o eliminarlo para siempre. Solo el borrado definitivo pide confirmación.</p>
+
+<h1><span class="num">14</span>Sistema: preferencias y bóveda</h1>
+<h2>Preferences</h2>
+<table>
+  <tr><th>Opción</th><th>Qué hace</th></tr>
+  <tr><td>Zoom / Text size</td><td>Tamaño de toda la interfaz (<kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>−</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd>) y del texto</td></tr>
+  <tr><td>Note font</td><td>Letra de las notas: monoespaciada, sans o serif</td></tr>
+  <tr><td>Editor width</td><td>Ancho del texto: estrecho, normal o completo</td></tr>
+  <tr><td>Spell checking</td><td>Corrector (inglés, español, francés); clic derecho para sugerencias</td></tr>
+  <tr><td>Quick capture</td><td>Atajo global (por defecto <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Espacio</kbd>) que abre una ventanita para apuntar algo rápido en el diario o en una nota (<kbd>Ctrl</kbd>+<kbd>Enter</kbd> guarda)</td></tr>
+  <tr><td>Notifications</td><td>Avisos del sistema (copias fallidas, importaciones largas)</td></tr>
+  <tr><td>Local API</td><td>Servidor local para scripts y asistentes (ver sección 16)</td></tr>
+  <tr><td>When Tesellia starts</td><td>Reabrir todas las ventanas, la última bóveda o la pantalla de bóvedas</td></tr>
+</table>
+<h2>Vault settings</h2>
+<ul>
+  <li><b>Backups</b>: copia diaria automática (se guardan las últimas N), <i>Back up now</i> y <i>Restore from file…</i></li>
+  <li><b>Export</b>: toda la bóveda como Markdown (notas con etiquetas y propiedades, diario, pizarras y adjuntos).</li>
+  <li><b>Storage</b>: tamaño de la bóveda y limpieza de archivos que ya no usa nada.</li>
+  <li><b>Command-line tool</b>: instala el comando <code>tesellia</code>.</li>
+</ul>
+<figure><img src="img/vault-settings.png" /><figcaption>Ajustes de la bóveda.</figcaption></figure>
+
+<h1><span class="num">15</span>Atajos de teclado</h1>
+<table>
+  <tr><th>Atajo</th><th>Acción</th></tr>
+  <tr><td><kbd>Esc</kbd> · <kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Menú del sistema (abrir / volver / cerrar)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Buscar notas</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Paleta de comandos</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Nueva nota</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Preferencias</td></tr>
+  <tr><td><kbd>1</kbd>–<kbd>8</kbd> · <kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Enter</kbd></td><td>En el menú: señalar, moverse, abrir</td></tr>
+  <tr><td><kbd>Supr</kbd></td><td>En el menú: borrar lo señalado</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd> / <kbd>E</kbd></td><td>Negrita, cursiva, subrayado, código</td></tr>
+  <tr><td><kbd>/</kbd> · <kbd>@</kbd></td><td>Insertar bloque · enlazar nota</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Buscar en la nota o en el PDF</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Deshacer / rehacer</td></tr>
+  <tr><td><kbd>F</kbd></td><td>Pizarra: encuadrar la selección</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>Zoom de la interfaz</td></tr>
+  <tr><td><kbd>F11</kbd></td><td>Pantalla completa</td></tr>
+</table>
+
+<h1><span class="num">16</span>Línea de comandos, API local y asistentes</h1>
+<h2>El comando tesellia</h2>
+<p>Lee y escribe tu bóveda desde la terminal, con la aplicación abierta o cerrada (la aplicación se refresca sola):</p>
+<pre>tesellia search "repetición espaciada"
+tesellia cards create --title "Reunión" --tag trabajo "- [ ] enviar el plan"
+tesellia journal append "Hablé con Ana del lanzamiento"
+tesellia tasks list
+tesellia backup</pre>
+<p><code>tesellia --help</code> muestra todos los comandos: notas, etiquetas y propiedades, diario, tareas, pizarras, programas, importar y copias.</p>
+<h2>API local</h2>
+<p>Actívala en Preferences → <i>Local API</i>. Escucha solo en <code>127.0.0.1</code> (puerto 27181 por defecto) y cada petición necesita <code>Authorization: Bearer &lt;token&gt;</code>; el token está en Preferences.</p>
+<pre>curl -H "Authorization: Bearer &lt;token&gt;" "http://127.0.0.1:27181/v1/cards?query=ideas"</pre>
+<p>Rutas: <code>/v1/cards</code> (listar, buscar, crear, leer, editar, añadir, borrar), <code>/v1/journal/&lt;fecha&gt;</code>, <code>/v1/tasks</code>, <code>/v1/tags</code>, <code>/v1/boards</code>, <code>/v1/health</code>.</p>
+<h2>Claude Code y OpenCode</h2>
+<p>Tesellia incluye una <b>skill</b> que enseña a estos asistentes a trabajar con tus notas (buscar, crear, apuntar en el diario, marcar tareas…). Está instalada en <code>~/.claude/skills/tesellia</code> y <code>~/.config/opencode/skills/tesellia</code>; el original está en la carpeta <code>skills/</code> del proyecto. Basta con pedirle al asistente algo como «apunta en mi diario de Tesellia que…».</p>
+
+<h1><span class="num">17</span>Tus datos y copias de seguridad</h1>
+<ul>
+  <li><b>La bóveda</b> es una carpeta: <code>.tesellia/tesellia.db</code> guarda notas, diario, etiquetas y pizarras (SQLite) y <code>files/</code> los adjuntos. No edites esos archivos a mano.</li>
+  <li><b>Los ajustes</b> de la aplicación están en <code>~/.config/Tesellia</code>.</li>
+  <li>Para copiar una bóveda a mano, hazlo con la aplicación cerrada; mejor aún, usa las copias de Vault settings, que dejan la base de datos completa.</li>
+  <li>Puedes tener varias bóvedas y abrir cada una en su ventana.</li>
+</ul>
+
+<h1><span class="num">18</span>Créditos y licencias</h1>
+<table>
+  <tr><th>Componente</th><th>Licencia</th></tr>
+  <tr><td><b>Tesellia</b>, © 2026 Zero Systems</td><td>PolyForm Noncommercial 1.0.0: uso, estudio y modificación libres sin fines comerciales; no se puede vender</td></tr>
+  <tr><td>Scientifica, de Akshay Oppiliappan (letra de los menús y de la marca)</td><td>SIL Open Font License 1.1</td></tr>
+  <tr><td>Iconos Pajamas, de GitLab</td><td>MIT</td></tr>
+  <tr><td>Halfmoon (estilos base)</td><td>MIT</td></tr>
+  <tr><td>GSAP (animaciones)</td><td>Licencia estándar gratuita de GSAP</td></tr>
+  <tr><td>Electron, React, TipTap, PDF.js, SQLite</td><td>Licencias de código abierto respectivas</td></tr>
+</table>
+<p>El diseño del menú se inspira en el menú de sistema de <i>NieR: Automata</i>.</p>
+<p style="margin-top: 14mm; text-align: right; font-family: 'scientifica'; font-style: italic; font-size: 22px; color: var(--muted)">By Zero Systems</p>
+
+</body>
+</html>

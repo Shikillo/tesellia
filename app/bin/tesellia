@@ -1,0 +1,13 @@
+#!/bin/sh
+# Tesellia command-line tool. Uses Node when available, otherwise the Electron
+# binary that ships with the app (in Node mode).
+dir=$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0" 2>/dev/null || echo "$0")")" && pwd)
+script="$dir/../cli/dist/tesellia.mjs"
+if command -v node >/dev/null 2>&1; then
+  exec node "$script" "$@"
+elif [ -n "$TESELLIA_ELECTRON" ]; then
+  ELECTRON_RUN_AS_NODE=1 exec "$TESELLIA_ELECTRON" "$script" "$@"
+else
+  echo "tesellia: needs Node.js (or set TESELLIA_ELECTRON to the app's Electron binary)" >&2
+  exit 1
+fi

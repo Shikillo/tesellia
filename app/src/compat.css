@@ -1,0 +1,163 @@
+/*
+ * Halfmoon (Bootstrap-based, "modern" core) as the look of the app. The components were written
+ * for terminal.css, so its variables and classes are mapped onto Halfmoon's here.
+ */
+:root[data-bs-core] {
+  --global-font-size: 14px;
+  --global-line-height: 1.5em;
+  --global-space: 10px;
+  --font-stack: var(--bs-body-font-family);
+  --mono-font-stack: var(--bs-font-monospace);
+  --background-color: var(--bs-body-bg);
+  --block-background-color: var(--bs-body-bg);
+  --font-color: var(--bs-body-color);
+  --invert-font-color: #fff;
+  --primary-color: var(--bs-primary);
+  --tertiary-color: var(--bs-primary);
+  --secondary-color: var(--bs-secondary-color);
+  --error-color: var(--bs-danger);
+  --code-bg-color: var(--bs-tertiary-bg);
+  --border-color: var(--bs-border-color);
+  --hover-color: var(--bs-tertiary-bg);
+  --board-bg: var(--bs-tertiary-bg);
+  --board-dot: var(--bs-border-color);
+  --card-bg: var(--bs-body-bg);
+  --shadow: rgba(0, 0, 0, 0.08);
+  --input-style: solid;
+}
+:root[data-bs-core][data-bs-theme='dark'] {
+  --invert-font-color: #111;
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+body {
+  font-size: var(--global-font-size);
+  line-height: var(--global-line-height);
+}
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.5rem;
+}
+h3 {
+  font-size: 1.15rem;
+}
+
+/* terminal.css buttons → Halfmoon buttons */
+.btn {
+  --bs-btn-padding-y: 0.375rem;
+  --bs-btn-padding-x: 0.9rem;
+  --bs-btn-font-size: 0.95em;
+  border: var(--bs-border-width) solid transparent;
+}
+.btn-small {
+  --bs-btn-padding-y: 0.2rem;
+  --bs-btn-padding-x: 0.6rem;
+  --bs-btn-font-size: 0.85em;
+  padding: var(--bs-btn-padding-y) var(--bs-btn-padding-x);
+}
+.btn.btn-ghost,
+.btn.btn-default {
+  color: var(--bs-body-color);
+  background: var(--bs-body-bg);
+  border-color: var(--bs-border-color);
+}
+.btn.btn-ghost:hover,
+.btn.btn-default:hover,
+.btn.btn-ghost.active,
+.btn.btn-default.active {
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-emphasis-color);
+  border-color: var(--bs-border-color);
+}
+.btn.btn-default:not(.btn-ghost) {
+  background: var(--bs-secondary-bg);
+}
+.btn.btn-primary:not(.btn-ghost) {
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: #fff;
+}
+.btn.btn-primary.btn-ghost {
+  color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+.btn.btn-error {
+  color: #fff;
+  background: var(--bs-danger);
+  border-color: var(--bs-danger);
+}
+.btn.btn-error.btn-ghost {
+  color: var(--bs-danger);
+  background: transparent;
+}
+.btn:disabled {
+  opacity: 0.5;
+}
+
+/* terminal.css styled bare form fields; Bootstrap only styles .form-control */
+:where(input[type='text'], input[type='email'], input[type='number'], input[type='password'], input[type='search'], input[type='date'], input[type='time'], input[type='url'], input:not([type]), textarea, select) {
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
+:where(input, textarea, select):focus {
+  outline: none;
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb, 13, 110, 253), 0.2);
+}
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--bs-primary);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table td,
+table th {
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  padding: 0.3rem 0.5rem;
+  vertical-align: top;
+}
+blockquote {
+  border-left: 3px solid var(--bs-border-color);
+  padding-left: 0.8rem;
+  color: var(--bs-secondary-color);
+}
+pre {
+  background: var(--bs-tertiary-bg);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--bs-border-radius);
+}
+code {
+  background: var(--bs-tertiary-bg);
+  padding: 0 0.25em;
+  border-radius: 4px;
+}
+.terminal-alert {
+  padding: 0.5rem 0.75rem;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  margin: 0.5rem 0;
+}
+.terminal-alert-error {
+  color: var(--bs-danger);
+  border-color: var(--bs-danger);
+}
+.terminal-alert-primary {
+  color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
