@@ -87,7 +87,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p ../upload
-          for f in release/Tesellia-*; do [ -f "$f" ] && cp "$f" ../upload/; done
+          for f in release/Tesellia-*; do case "$f" in *.blockmap) ;; *) [ -f "$f" ] && cp "$f" ../upload/ ;; esac; done
           ls -la ../upload
 
       - uses: actions/upload-artifact@v4
